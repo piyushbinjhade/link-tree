@@ -1,13 +1,15 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useState, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { ToastContainer, toast } from 'react-toastify'
 
-const Generate = () => {
+function GenerateContent() {
+    const searchParams = useSearchParams()  // ✅ FIXED
+
     const [links, setLinks] = useState([{ link: "", linktext: "" }])
     const [handle, setHandle] = useState(searchParams.get('handle') || "")
     const [pic, setPic] = useState("")
     const [desc, setdesc] = useState("")
-
 
     const handleChange = (index, link, linktext) => {
         setLinks(prev =>
@@ -20,7 +22,7 @@ const Generate = () => {
     }
 
     const submitLinks = async (links, handle) => {
-        const raw = JSON.stringify({ links, handle, pic ,desc})
+        const raw = JSON.stringify({ links, handle, pic, desc })
         try {
             const response = await fetch("/api/add", {
                 method: "POST",
@@ -130,4 +132,10 @@ const Generate = () => {
     )
 }
 
-export default Generate
+export default function Generate() {
+    return (
+        <Suspense fallback={<div className="flex justify-center items-center min-h-screen">Loading...</div>}>
+            <GenerateContent />
+        </Suspense>
+    )
+}
