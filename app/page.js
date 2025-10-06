@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
-export const page = () => {
+export const Page = () => {
   const router = useRouter()
   const [text, settext] = useState("")
   const createTree = () => {
