@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
-export const Page = () => {
+export default function Page() {  // ✅ Fixed: default export with function declaration
   const router = useRouter()
   const [text, settext] = useState("")
   const createTree = () => {
@@ -47,5 +47,3 @@ export const Page = () => {
     </main>
   )
 }
-
-export default page
